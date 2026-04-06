@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(lsof -ti:8000)",
+      "Bash(xargs kill:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8000/)",
+      "Bash(python3 -c \"import anthropic; print\\(anthropic.__version__\\)\")",
+      "Bash(python3 -c \"import httpx; print\\(httpx.__version__\\)\")",
+      "Bash(python3 -m pip install --upgrade anthropic)",
+      "Bash(python3 -c \"from app.services.claude_service import _get_client; c = _get_client\\(\\); print\\(''Claude client OK, version:'', __import__\\(''anthropic''\\).__version__\\)\")",
+      "Bash(python3 -c \":*)",
+      "Bash(python3 -m json.tool)"
+    ]
+  }
+}

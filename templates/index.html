@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumify</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">R</div>
+            <div class="brand-text-group">
+                <span class="brand-text">Resumify</span>
+                <span class="brand-tagline">Smart resumes. Smarter careers.</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-page="input-section" id="nav-dashboard">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                Dashboard
+            </button>
+            <button class="nav-item" data-page="results-section" id="nav-results" disabled>
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19v-6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2zm0 0V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v10m-6 0a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2m0 0V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/></svg>
+                Analysis
+            </button>
+            <button class="nav-item" data-page="regen-section" id="nav-regen" disabled>
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                Resume
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-status" id="sidebar-status">
+                <span class="status-dot"></span>
+                Ready
+            </div>
+        </div>
+    </aside>
+
+    <!-- MOBILE HEADER -->
+    <div class="mobile-header">
+        <button id="mobile-menu-btn" class="mobile-menu-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="mobile-brand">Resumify</span>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+        <div class="main-content">
+
+            <!-- PAGE 1: INPUT / DASHBOARD -->
+            <section id="input-section">
+                <div class="page-header">
+                    <h1>Dashboard</h1>
+                    <p>Upload your resume and paste a job description to get started with Resumify.</p>
+                </div>
+
+                <div class="input-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Resume</h2>
+                            <div class="input-toggle">
+                                <button class="toggle-btn active" data-target="upload">Upload</button>
+                                <button class="toggle-btn" data-target="paste">Paste</button>
+                            </div>
+                        </div>
+                        <div id="upload-area" class="upload-zone">
+                            <div class="upload-content">
+                                <div class="upload-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                </div>
+                                <p>Drag & drop your resume here</p>
+                                <p class="upload-hint">or click to browse (PDF, DOCX)</p>
+                                <input type="file" id="resume-file" accept=".pdf,.docx" hidden>
+                            </div>
+                            <div id="file-info" class="file-info hidden">
+                                <span id="file-name"></span>
+                                <span id="word-count"></span>
+                                <button id="remove-file" class="btn-icon" title="Remove file">&times;</button>
+                            </div>
+                        </div>
+                        <div id="paste-area" class="hidden">
+                            <textarea id="resume-text" placeholder="Paste your resume text here..." rows="10"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Job Description</h2>
+                        </div>
+                        <textarea id="job-description" placeholder="Paste the target job description here..." rows="14"></textarea>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button id="analyze-btn" class="btn-primary" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        Analyze Match
+                    </button>
+                </div>
+            </section>
+
+            <!-- LOADING OVERLAY -->
+            <section id="loading-section" class="hidden">
+                <div class="loading-card">
+                    <div class="spinner"></div>
+                    <h2 id="loading-title">Analyzing your resume...</h2>
+                    <p id="loading-subtitle">Comparing your resume against the job description</p>
+                </div>
+            </section>
+
+            <!-- PAGE 2: RESULTS / ANALYSIS -->
+            <section id="results-section" class="hidden">
+                <div class="page-header">
+                    <h1>Analysis Results</h1>
+                    <div class="role-banner">
+                        <span class="role-banner-label">Recommended Role</span>
+                        <span class="role-banner-value" id="detected-role">--</span>
+                    </div>
+                </div>
+
+                <div class="scores-row">
+                    <div class="score-card">
+                        <div class="score-circle" id="match-score">
+                            <svg viewBox="0 0 100 100"><circle class="score-bg" cx="50" cy="50" r="45"/><circle class="score-fill" cx="50" cy="50" r="45"/></svg>
+                            <span class="score-value">0</span>
+                        </div>
+                        <h3>Overall Match</h3>
+                    </div>
+                    <div class="score-card">
+                        <div class="score-circle" id="ats-score">
+                            <svg viewBox="0 0 100 100"><circle class="score-bg" cx="50" cy="50" r="45"/><circle class="score-fill" cx="50" cy="50" r="45"/></svg>
+                            <span class="score-value">0</span>
+                        </div>
+                        <h3>ATS Score</h3>
+                    </div>
+                    <div class="score-card">
+                        <div class="score-circle" id="skill-score">
+                            <svg viewBox="0 0 100 100"><circle class="score-bg" cx="50" cy="50" r="45"/><circle class="score-fill" cx="50" cy="50" r="45"/></svg>
+                            <span class="score-value">0</span>
+                        </div>
+                        <h3>Skill Match</h3>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Summary</h2>
+                    <p id="summary-text" class="summary-body"></p>
+                </div>
+
+                <div class="details-grid">
+                    <div class="card">
+                        <h2>Skill Gap Analysis</h2>
+                        <div class="skill-section"><h4>Matched Skills</h4><div id="matched-skills" class="skill-chips"></div></div>
+                        <div class="skill-section"><h4>Missing Skills</h4><div id="missing-skills" class="skill-chips"></div></div>
+                        <div class="skill-section"><h4>Extra Skills</h4><div id="extra-skills" class="skill-chips"></div></div>
+                    </div>
+                    <div class="card">
+                        <h2>ATS Details</h2>
+                        <div class="ats-bars">
+                            <div class="bar-item"><span>Format</span><div class="bar"><div class="bar-fill" id="format-bar"></div></div><span class="bar-value" id="format-val"></span></div>
+                            <div class="bar-item"><span>Keywords</span><div class="bar"><div class="bar-fill" id="keyword-bar"></div></div><span class="bar-value" id="keyword-val"></span></div>
+                            <div class="bar-item"><span>Sections</span><div class="bar"><div class="bar-fill" id="section-bar"></div></div><span class="bar-value" id="section-val"></span></div>
+                        </div>
+                        <div id="ats-issues" class="issues-list"></div>
+                    </div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="card"><h2>Keyword Suggestions</h2><div id="keywords-list" class="keywords-table"></div></div>
+                    <div class="card"><h2>Recommendations</h2><div id="recommendations-list"></div></div>
+                </div>
+
+                <div class="card"><h2>Key Strengths</h2><ul id="strengths-list" class="strengths"></ul></div>
+
+                <!-- Regen prompt -->
+                <div class="card regen-prompt-card">
+                    <div class="regen-prompt">
+                        <div class="regen-prompt-text">
+                            <h3>Would you like to regenerate your resume for <span id="prompt-role" class="prompt-role-highlight">this role</span>?</h3>
+                            <p>We'll enhance bullet points with action verbs, measurable impact, and tailor content for the detected role.</p>
+                        </div>
+                        <div class="regen-prompt-actions">
+                            <button id="regen-yes-btn" class="btn-accent">Yes, Regenerate</button>
+                            <button id="regen-no-btn" class="btn-outline">No, Thanks</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button id="reset-btn" class="btn-secondary">Analyze Another Resume</button>
+                </div>
+            </section>
+
+            <!-- PAGE 3: REGENERATED RESUME -->
+            <section id="regen-section" class="hidden">
+                <div class="page-header">
+                    <button id="regen-back-btn" class="btn-back">&#8592; Back to Results</button>
+                    <h1>Regenerated Resume</h1>
+                </div>
+
+                <div class="card regen-meta-card">
+                    <div class="regen-meta">
+                        <div class="regen-role">
+                            <span class="role-label">Role</span>
+                            <span class="role-value" id="regen-role">--</span>
+                        </div>
+                        <div class="regen-improvements">
+                            <h4>Improvements Made</h4>
+                            <ul id="regen-improvements-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card regen-content-card">
+                    <pre id="regen-resume-text"></pre>
+                </div>
+
+                <div class="action-bar action-bar-dual">
+                    <button id="regen-back-btn-bottom" class="btn-secondary">&#8592; Back</button>
+                    <button id="download-txt-btn" class="btn-outline">Download .txt</button>
+                    <button id="download-pdf-btn" class="btn-accent">Download PDF</button>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Error Banner -->
+    <div id="error-banner" class="error-banner hidden">
+        <span id="error-message"></span>
+        <button id="error-close" class="btn-icon">&times;</button>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

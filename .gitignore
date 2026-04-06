@@ -1,0 +1,38 @@
+# ── Environment & Secrets ──────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Python ─────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.pyc
+
+# ── Virtual environments ────────────────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Uploads (runtime temp files) ───────────────────────────────────────
+uploads/
+
+# ── Node / Frontend tooling (if added later) ───────────────────────────
+node_modules/
+dist/
+build/
+
+# ── OS & Editor junk ────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Logs ───────────────────────────────────────────────────────────────
+*.log
+logs/
